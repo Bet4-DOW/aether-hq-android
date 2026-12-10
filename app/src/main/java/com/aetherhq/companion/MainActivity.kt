@@ -93,10 +93,21 @@ class MainActivity : AppCompatActivity() {
         rootContainer.addView(webView, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         setContentView(rootContainer)
         loadTargetFromIntent(intent)
+    }
 
+    override fun onResume() {
+        super.onResume()
+        stopService(Intent(this, AetherWakeWordForegroundService::class.java))
+    }
 
-    override fun onResume() { super.onResume(); stopService(Intent(this, AetherWakeWordForegroundService::class.java)) }
-    override fun onStop() { super.onStop(); val s = Intent(this, AetherWakeWordForegroundService::class.java); try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(s) else startService(s) } catch (_: Exception) {} }
+    override fun onStop() {
+        super.onStop()
+        val svc = Intent(this, AetherWakeWordForegroundService::class.java)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc) else startService(svc)
+        } catch (_: Exception) {}
+    }
+
     private fun closePopupIfOpen() {
         activePopupView?.let { popup ->
             rootContainer.removeView(popup)
