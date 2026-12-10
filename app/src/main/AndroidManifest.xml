@@ -12,6 +12,8 @@
 
     <application
         android:label="Aether HQ"
+        android:icon="@drawable/ic_aether_launcher"
+        android:roundIcon="@drawable/ic_aether_launcher"
         android:usesCleartextTraffic="false"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar">
 
