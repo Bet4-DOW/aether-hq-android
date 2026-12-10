@@ -94,10 +94,9 @@ class MainActivity : AppCompatActivity() {
         setContentView(rootContainer)
         loadTargetFromIntent(intent)
 
-        val svc = Intent(this, AetherWakeWordForegroundService::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc) else startService(svc)
-    }
 
+    override fun onResume() { super.onResume(); stopService(Intent(this, AetherWakeWordForegroundService::class.java)) }
+    override fun onStop() { super.onStop(); val s = Intent(this, AetherWakeWordForegroundService::class.java); try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(s) else startService(s) } catch (_: Exception) {} }
     private fun closePopupIfOpen() {
         activePopupView?.let { popup ->
             rootContainer.removeView(popup)
